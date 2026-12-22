@@ -86,9 +86,9 @@ async function sendPushDirect(
 // every push. Both reads and writes are best-effort: a stale, missing, or
 // unreachable cache only costs one extra round-trip via the BadDeviceToken
 // retry path, so KV failures must never break the push itself.
-/** The only link a notification may open: Sill 1P's approval screen for one named Mac. */
+/** The only link a notification may open: Sill 1P's approval screen for one named Mac, with Sill's one-time number. */
 export function isSillApprovalURL(value: unknown): boolean {
-  return typeof value === "string" && /^sill-1p:\/\/approve\?mac=[A-Za-z0-9%._~-]{1,128}$/.test(value);
+  return typeof value === "string" && /^sill-1p:\/\/approve\?mac=[A-Za-z0-9%._~-]{1,128}(&pass=[0-9]{1,20})?$/.test(value);
 }
 
 function apnsEnvCacheKey(deviceToken: string): string {

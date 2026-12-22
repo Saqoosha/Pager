@@ -467,12 +467,17 @@ describe("sendPush APNs environment handling", () => {
 describe("isSillApprovalURL", () => {
   it("accepts an approval link for a named Mac", () => {
     expect(isSillApprovalURL("sill-1p://approve?mac=Saqoosha%20Mac%20Studio")).toBe(true);
+    expect(isSillApprovalURL("sill-1p://approve?mac=Studio&pass=18446744073709551615")).toBe(true);
   });
 
   it.each([
     "sill-1p://approve",
     "sill-1p://other?mac=Studio",
     "sill-1p://approve?mac=Studio&x=1",
+    "sill-1p://approve?mac=Studio&pass=",
+    "sill-1p://approve?mac=Studio&pass=12a",
+    "sill-1p://approve?mac=Studio&pass=1&x=1",
+    "sill-1p://approve?mac=Studio&pass=184467440737095516150",
     "https://example.com/?mac=Studio",
     "sill-1p://approve?mac=" + "a".repeat(129),
     "",

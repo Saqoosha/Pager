@@ -124,7 +124,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
 
         if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
             if let link = userInfo["openURL"] as? String,
-               link.range(of: #"^sill-1p://approve\?mac=[A-Za-z0-9%._~-]{1,128}$"#, options: .regularExpression) != nil,
+               link.range(of: #"^sill-1p://approve\?mac=[A-Za-z0-9%._~-]{1,128}(&pass=[0-9]{1,20})?$"#, options: .regularExpression) != nil,
                let url = URL(string: link) {
                 Task { @MainActor in
                     let opened = await UIApplication.shared.open(url)
